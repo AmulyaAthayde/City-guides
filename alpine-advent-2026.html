@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alpine Advent · Munich, Garmisch, Innsbruck, Ischgl · 16–27 Dec 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eaeff2; --card:#ffffff; --ink:#132029; --muted:#55636d; --rule:#c5cfd5; --soft:#f4f7f8;
+  --pine:#153a30; --pineInk:#e8f2ee; --pineMuted:#9fbdb2;
+  --signal:#ffd200; --signalInk:#121212;
+  --red:#c8102e; --blue:#1d5bb8; --diamond:#121a20;
+  --ok:#2d7a4f; --warn:#b8580a;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0c1317; --card:#121c22; --ink:#e2e9ed; --muted:#93a3ad; --rule:#273640; --soft:#17232a;
+    --pine:#081d18; --pineInk:#dcece6; --pineMuted:#7fa497;
+    --red:#ff5c70; --blue:#72a8ff; --diamond:#e8eef1; --ok:#5fc48b; --warn:#f0a04b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0c1317; --card:#121c22; --ink:#e2e9ed; --muted:#93a3ad; --rule:#273640; --soft:#17232a;
+  --pine:#081d18; --pineInk:#dcece6; --pineMuted:#7fa497;
+  --red:#ff5c70; --blue:#72a8ff; --diamond:#e8eef1; --ok:#5fc48b; --warn:#f0a04b;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.55 Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+h1,h2,h3,h4{font-family:"Barlow Condensed","Arial Narrow",sans-serif;margin:0;line-height:1.05;letter-spacing:.01em}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+/* ---------- top band ---------- */
+.band{background:var(--pine);color:var(--pineInk);padding:14px 20px 10px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.band .brand{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:26px;letter-spacing:.06em;text-transform:uppercase}
+.band .brand small{display:block;font-weight:500;font-size:13px;letter-spacing:.14em;color:var(--pineMuted)}
+.band .right{display:flex;gap:10px;align-items:center;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;color:var(--pineMuted)}
+.themebtn{background:transparent;border:1px solid var(--pineMuted);color:var(--pineInk);font:600 12px "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;cursor:pointer}
+
+/* ---------- nav ---------- */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--pine);border-top:1px solid rgba(255,255,255,.08);box-shadow:0 2px 0 var(--signal)}
+nav.tabs .row{display:flex;overflow-x:auto;scrollbar-width:thin;max-width:1240px;margin:0 auto}
+nav.tabs button{flex:0 0 auto;background:transparent;border:0;border-right:1px solid rgba(255,255,255,.08);color:var(--pineInk);padding:9px 14px 8px;cursor:pointer;text-align:left;font-family:"Barlow Condensed","Arial Narrow",sans-serif;min-width:84px}
+nav.tabs button .d{display:block;font-weight:700;font-size:17px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+nav.tabs button .t{display:block;font-weight:500;font-size:12.5px;letter-spacing:.08em;color:var(--pineMuted);text-transform:uppercase;white-space:nowrap}
+nav.tabs button:hover{background:rgba(255,255,255,.06)}
+nav.tabs button[aria-selected="true"]{background:var(--signal);color:var(--signalInk)}
+nav.tabs button[aria-selected="true"] .t{color:#3b3b3b}
+nav.tabs button.util .d{font-size:15px}
+
+/* ---------- who filter ---------- */
+.who{max-width:1240px;margin:0 auto;padding:12px 20px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.who button{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--rule);color:var(--ink);padding:5px 11px;cursor:pointer;font:600 14px "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.who button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--signal)}
+
+/* trail markers */
+.mk{display:inline-block;flex:0 0 auto;width:12px;height:12px;vertical-align:-1px}
+.mk.ski{background:var(--diamond);transform:rotate(45deg) scale(.86)}
+.mk.mkt{background:var(--red);border-radius:50%}
+.mk.cam{background:var(--blue)}
+.mk.big{width:18px;height:18px}
+
+/* ---------- cards ---------- */
+main{max-width:1240px;margin:0 auto;padding:14px 20px 60px}
+section.card{background:var(--card);border:1px solid var(--rule)}
+section.card[hidden]{display:none}
+
+/* ticket header */
+.ticket{display:grid;grid-template-columns:150px 1fr;border-bottom:1px solid var(--rule)}
+.stub{background:var(--pine);color:var(--pineInk);padding:18px 16px;position:relative;border-right:2px dashed var(--pineMuted)}
+.stub .big{font:800 64px/0.9 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em}
+.stub .mon{font:700 15px "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.2em;color:var(--signal)}
+.stub .dow{font:500 13px "JetBrains Mono",ui-monospace,monospace;color:var(--pineMuted);margin-top:6px}
+.tmain{padding:16px 22px 16px;min-width:0}
+.route{overflow-wrap:anywhere}
+.kicker{font:600 13px "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.route{font:700 34px/1.05 "Barlow Condensed","Arial Narrow",sans-serif;margin:4px 0 8px;text-transform:uppercase;letter-spacing:.02em}
+.route .arr{color:var(--red);padding:0 .25em}
+.lede{max-width:78ch;margin:0;color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{font:600 12px "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--rule);padding:2px 8px;color:var(--muted)}
+.chip.hot{border-color:var(--warn);color:var(--warn)}
+
+.inner{padding:20px 22px 24px}
+.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sechead{display:flex;align-items:center;gap:10px;margin:26px 0 10px;border-bottom:2px solid var(--ink);padding-bottom:5px}
+.sechead h3{font-size:21px;text-transform:uppercase;letter-spacing:.06em}
+.sechead .sub{margin-left:auto;font:500 12px "JetBrains Mono",ui-monospace,monospace;color:var(--muted)}
+
+/* departure poster */
+.abfahrt{background:var(--signal);color:var(--signalInk);padding:14px 16px 12px}
+.abfahrt .hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #121212;padding-bottom:4px;margin-bottom:6px}
+.abfahrt .hd h3{font-size:24px;text-transform:uppercase;letter-spacing:.04em}
+.abfahrt .hd span{font:500 12px "JetBrains Mono",ui-monospace,monospace}
+.abfahrt table{width:100%;border-collapse:collapse;font-size:14.5px}
+.abfahrt td{padding:7px 6px 7px 0;border-bottom:1px solid rgba(0,0,0,.25);vertical-align:top}
+.abfahrt tr:last-child td{border-bottom:0}
+.abfahrt .when{font:700 13.5px "JetBrains Mono",ui-monospace,monospace;white-space:nowrap;width:1%}
+.abfahrt .line{font:800 15px "Barlow Condensed","Arial Narrow",sans-serif;background:#121212;color:var(--signal);padding:1px 6px;display:inline-block;letter-spacing:.04em;white-space:nowrap}
+.abfahrt .line.bus{background:#fff;color:#121212;border:1.5px solid #121212}
+.abfahrt .line.walk{background:transparent;color:#121212;border:1.5px dashed #121212}
+.abfahrt .ft{font-size:13px;margin-top:8px;border-top:1px solid rgba(0,0,0,.3);padding-top:7px}
+.abfahrt .dur{font:500 12.5px "JetBrains Mono",ui-monospace,monospace;white-space:nowrap}
+.abfahrt b{font-weight:600}
+
+.hotel{border:1px solid var(--rule);padding:14px 16px;background:var(--soft)}
+.hotel h4{font-size:22px;text-transform:uppercase;letter-spacing:.03em}
+.hotel .addr{font:500 12.5px "JetBrains Mono",ui-monospace,monospace;color:var(--muted);margin:3px 0 8px}
+.hotel p{margin:6px 0 0;font-size:14.5px}
+.light{margin-top:14px;border:1px solid var(--rule);padding:10px 14px}
+.light .lh{font:600 13px "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.light table{width:100%;border-collapse:collapse;font:500 13px "JetBrains Mono",ui-monospace,monospace;margin-top:4px}
+.light td{padding:3px 0;border-bottom:1px dotted var(--rule)}
+.light td:not(:first-child){text-align:right}
+.light tr:last-child td{border-bottom:0}
+
+/* persona columns */
+.pcol h4{display:flex;align-items:center;gap:9px;font-size:20px;text-transform:uppercase;letter-spacing:.05em;padding-bottom:6px;border-bottom:1px solid var(--rule);margin-bottom:4px}
+.pcol h4 small{font:500 12px Barlow,sans-serif;letter-spacing:0;text-transform:none;color:var(--muted);margin-left:auto}
+.pick{padding:10px 0;border-bottom:1px dotted var(--rule);transition:opacity .2s}
+.pick:last-child{border-bottom:0}
+.pick .pt{font-weight:600;font-size:15.5px;line-height:1.3}
+.pick .pw{font:500 12px "JetBrains Mono",ui-monospace,monospace;color:var(--muted);margin:2px 0 3px}
+.pick p{margin:0;font-size:14.5px}
+body[data-who="ski"] .pcol:not(.ski), body[data-who="mkt"] .pcol:not(.mkt), body[data-who="cam"] .pcol:not(.cam){opacity:.28}
+body[data-who="ski"] .ov-who:not(.ski), body[data-who="mkt"] .ov-who:not(.mkt), body[data-who="cam"] .ov-who:not(.cam){opacity:.28}
+
+/* eat table */
+table.eat{width:100%;border-collapse:collapse;font-size:14.5px}
+table.eat th{font:600 12.5px "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--ink)}
+table.eat td{padding:10px 10px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+table.eat td.n{font-weight:600;width:24%}
+table.eat td.n span{display:block;font:500 12px "JetBrains Mono",ui-monospace,monospace;color:var(--muted);margin-top:2px}
+.res{display:inline-block;font:700 12px "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;white-space:nowrap;border:1.5px solid currentColor}
+.res.r0{color:var(--ok)}
+.res.r1{color:var(--blue)}
+.res.r2{color:var(--warn)}
+.res.r3{color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)}
+
+.alerts{margin-top:22px;border-left:6px solid var(--red);background:var(--soft);padding:12px 16px}
+.alerts h4{font-size:17px;text-transform:uppercase;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.alerts ul{margin:0;padding-left:18px}
+.alerts li{margin:4px 0;font-size:14.5px}
+
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:26px;border-top:1px solid var(--rule);padding-top:14px}
+.pager button{background:transparent;border:1px solid var(--rule);color:var(--ink);padding:8px 14px;cursor:pointer;font:600 15px "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.pager button:hover{border-color:var(--ink)}
+.pager button[disabled]{visibility:hidden}
+
+/* overview */
+.hero{padding:26px 22px 22px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:end}
+.hero h1{font-size:clamp(46px,7vw,92px);font-weight:800;text-transform:uppercase;letter-spacing:-.005em;line-height:.88}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .meta{font:500 13px "JetBrains Mono",ui-monospace,monospace;color:var(--muted);margin-top:10px}
+.hero p{margin:0}
+table.kurs{width:100%;border-collapse:collapse;font-size:14.5px}
+table.kurs th{font:600 12.5px "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 10px 6px 0;border-bottom:2px solid var(--ink)}
+table.kurs td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+table.kurs td.dt{font:700 14px "JetBrains Mono",ui-monospace,monospace;white-space:nowrap}
+table.kurs tr.go{cursor:pointer}
+table.kurs tr.go:hover td{background:var(--soft)}
+.ov-who{border-top:4px solid var(--ink);padding-top:10px;transition:opacity .2s}
+.ov-who.mkt{border-color:var(--red)}
+.ov-who.cam{border-color:var(--blue)}
+.ov-who h4{display:flex;gap:9px;align-items:center;font-size:22px;text-transform:uppercase;letter-spacing:.04em}
+.ov-who p{font-size:14.5px;margin:6px 0 0}
+.lastcall td.dt{color:var(--red)}
+
+/* map */
+.mapwrap{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+svg#svgmap{width:100%;height:auto;background:var(--soft);border:1px solid var(--rule);display:block}
+.lg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.lg button{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--rule);color:var(--ink);padding:4px 10px;cursor:pointer;font:600 13.5px "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.lg button[aria-pressed="false"]{opacity:.4}
+.sw{display:inline-block;width:18px;height:4px}
+.panel{border:1px solid var(--rule);padding:16px 18px;background:var(--soft);min-height:200px}
+.panel h4{font-size:26px;text-transform:uppercase}
+.panel .pw{font:500 12.5px "JetBrains Mono",ui-monospace,monospace;color:var(--muted);margin:2px 0 8px}
+.panel ul{padding-left:18px;margin:8px 0 0}
+.panel li{margin:4px 0;font-size:14.5px}
+.pin{cursor:pointer}
+.pin:focus{outline:none}
+.pin:focus-visible circle, .pin:focus-visible rect{stroke:var(--signal);stroke-width:4}
+
+/* practical */
+.prac h4{font-size:19px;text-transform:uppercase;letter-spacing:.05em;margin:0 0 6px}
+.prac ul{margin:0;padding-left:18px}
+.prac li{margin:5px 0;font-size:14.5px}
+.prac .box{border:1px solid var(--rule);padding:14px 16px}
+
+footer{max-width:1240px;margin:0 auto;padding:0 20px 40px;font:500 12px "JetBrains Mono",ui-monospace,monospace;color:var(--muted)}
+
+@media (max-width:900px){
+  .grid2,.grid3,.mapwrap,.hero{grid-template-columns:1fr}
+  .ticket{grid-template-columns:96px 1fr}
+  .stub .big{font-size:44px}
+  .route{font-size:27px}
+  table.eat td.n{width:34%}
+  table.eat .what-h,table.eat td.what{display:none}
+}
+@media (max-width:560px){
+  main{padding:10px 8px 40px}
+  .inner{padding:16px 14px 20px}
+  .tmain{padding:12px 14px}
+  .who{padding:10px 8px 0}
+  .ticket{grid-template-columns:1fr}
+  .stub{display:flex;align-items:baseline;gap:10px;border-right:0;border-bottom:2px dashed var(--pineMuted);padding:10px 14px}
+  .stub .big{font-size:36px}
+  .stub .dow{margin:0 0 0 auto}
+  .abfahrt tr{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"line when dur" "desc desc desc";column-gap:8px;border-bottom:1px solid rgba(0,0,0,.25);padding:8px 0}
+  .abfahrt tr:last-child{border-bottom:0}
+  .abfahrt td{border:0;padding:0}
+  .abfahrt td:nth-child(1){grid-area:when;align-self:center}
+  .abfahrt td:nth-child(2){grid-area:line}
+  .abfahrt td:nth-child(3){grid-area:desc;margin-top:5px}
+  .abfahrt td:nth-child(4){grid-area:dur;align-self:center}
+  .abfahrt .hd{flex-direction:column;align-items:flex-start}
+}
+@media print{
+  nav.tabs,.who,.pager,.themebtn{display:none}
+  section.card[hidden]{display:block}
+  section.card{break-after:page}
+}
+</style>
+</head>
+<body data-who="all">
+
+<header class="band">
+  <div class="brand">Alpine Advent ’26<small>München · Garmisch · Innsbruck · Ischgl</small></div>
+  <div class="right"><span>16 → 27 DEZ 2026 · 3 travellers · by rail &amp; bus</span><button class="themebtn" id="themebtn" type="button">Theme</button></div>
+</header>
+
+<nav class="tabs" aria-label="Guide sections"><div class="row" id="tabrow" role="tablist"></div></nav>
+
+<div class="who" role="group" aria-label="Highlight picks for one traveller">
+  <span>Highlight:</span>
+  <button type="button" data-who="all" aria-pressed="true">All three</button>
+  <button type="button" data-who="ski" aria-pressed="false"><i class="mk ski"></i>The skier</button>
+  <button type="button" data-who="mkt" aria-pressed="false"><i class="mk mkt"></i>Night markets</button>
+  <button type="button" data-who="cam" aria-pressed="false"><i class="mk cam"></i>The camera</button>
+</div>
+
+<main id="main"></main>
+
+<footer>Compiled 13 Dec 2026. Rail timetables changed on 13 Dec, so the departure patterns here are typical, not booked times. Check every leg in DB Navigator or the ÖBB app the evening before. Opening hours, ski passes and market dates are as published by the operators this season.</footer>
+
+<script>
+/* ============================== DATA ============================== */
+const CARDS = [
+  {id:'overview', d:'Overview', t:'Route · who'},
+  {id:'d16', d:'Wed 16', t:'München'},
+  {id:'d17', d:'Thu 17 – Fri 18', t:'München'},
+  {id:'d19', d:'Sat 19', t:'Garmisch'},
+  {id:'d20', d:'Sun 20 – Mon 21', t:'Innsbruck'},
+  {id:'d22', d:'Tue 22 – Thu 24', t:'Ischgl'},
+  {id:'d25', d:'Fri 25', t:'Innsbruck'},
+  {id:'d26', d:'Sat 26', t:'Flughafen MUC'},
+  {id:'d27', d:'Sun 27', t:'Fly home'},
+  {id:'map', d:'Map', t:'Rail & bus', util:true},
+  {id:'practical', d:'Practical', t:'Tickets · kit', util:true}
+];
+
+const SUN = {
+  'München':   ['07:58','16:21','16:57'],
+  'Garmisch':  ['07:59','16:26','17:02'],
+  'Innsbruck': ['07:58','16:26','17:02'],
+  'Ischgl':    ['08:02','16:32','17:08'],
+  'Flughafen': ['08:03','16:25','17:01']
+};
+
+const DAYS = {
+d16:{
+  big:'16', mon:'DEZ', dow:'Mi · Wednesday', kicker:'Night 1 · Arrival',
+  route:['Flughafen MUC','München Hbf'],
+  lede:'You land in the evening, take one train to the city and walk two minutes to the hotel. The night-market traveller can still catch Tollwood, which stays open late on weekdays. Everyone else: dinner at a beer cellar up the street, then sleep off the flight.',
+  chips:['1 night','S-Bahn only','~45 min door to door'],
+  legs:[
+    {when:'every 10–20 min', line:'S8', alt:'or S1', from:'Flughafen München (under the MAC, between T1 & T2)', to:'München Hbf (deep platforms)', dur:'~40 min', note:'Both lines end at the Hauptbahnhof. The S8 goes via Ostbahnhof and Marienplatz; the S1 goes via Moosach. Buy the MVV <b>Airport-City-Day-Ticket</b> in the MVV app or at a machine. The group version covers up to 5 people.'},
+    {when:'on arrival', line:'WALK', kind:'walk', from:'Hbf north exit (Arnulfstraße side)', to:'NH Collection München Bavaria', dur:'~3 min', note:'The hotel faces the station across Arnulfstraße.'}
+  ],
+  foot:'<b>Jet-lag plan:</b> landing after about 18:00 leaves time for one easy thing and an early night. The big days start on the 17th.',
+  hotel:{n:'NH Collection München Bavaria', a:'Arnulfstraße, beside München Hbf (north side)', p:'Picked for the late arrival: it sits right on the S-Bahn line from the airport. Tomorrow you move about 1.3 km into the Altstadt.'},
+  sun:'München',
+  ski:[
+    {t:'Buy the first lift tickets online tonight', w:'Garmisch is in 3 days', d:'Zugspitze glacier day pass: <b>€70.50 online</b> vs €78 at the desk. Garmisch-Classic: <b>€69 online</b> vs €72. Garmisch-Classic opened 11 Dec on the Hausberg side; the Kreuzeck and Alpspitze lifts are due from 18 Dec if there is snow.'},
+    {t:'Plan to rent at every resort instead of hauling skis', w:'5 hotel changes ahead', d:'Bring boots, helmet and goggles in a boot bag, and rent skis in Garmisch, Innsbruck and Ischgl. Carrying skis through four stations and two bus transfers is the part of this trip you’ll regret.'}
+  ],
+  mkt:[
+    {t:'Tollwood Winter Festival', w:'Theresienwiese · Wed from 14:00, market until 23:30 Tue–Sat', d:'Munich’s big alternative winter fair: tented international food stalls, the craft “Markt der Ideen”, mulled wine and evening performances. One U4/U5 stop from Hbf to Theresienwiese, or a 15-minute walk. It runs until 23 Dec, so tonight counts.'},
+    {t:'Christkindlmarkt am Marienplatz', w:'until 21:00 Mon–Sat', d:'If you’re in the city by about 20:00, take the S-Bahn 2 stops to Marienplatz for a first Glühwein under the Neues Rathaus. You’ll be back here tomorrow with more time.'}
+  ],
+  cam:[
+    {t:'Kit check before tomorrow', w:'hotel room', d:'Charge every battery and format the cards. Set RAW, and cap auto-ISO around 6400 for handheld market shots. Market lighting is a mix of sodium, LED and candle, and RAW lets you fix white balance later.'},
+    {t:'First frames: Karlstor and Stachus', w:'5–10 min walk', d:'The medieval Karlstor gate and the Münchner Eiszauber ice rink at Karlsplatz are lit late into the evening. Easy handheld practice with the new body.'}
+  ],
+  eat:[
+    {n:'Augustiner-Keller', a:'Arnulfstraße 52 · ~10 min walk', w:'Munich’s classic beer cellar, with the cosy Kellerstuben and Bierhalle in winter. Roast pork with dumplings, Obatzda (spiced cheese spread) and Augustiner beer.', r:1, rn:'Book for 3 — easy mid-week'},
+    {n:'Tollwood food tents', a:'Theresienwiese', w:'Organic and international street food: flammkuchen, curries, raclette. Good for a late, flexible dinner.', r:0, rn:'Walk in'}
+  ],
+  alerts:['Tollwood, Mittelaltermarkt and Sendlinger Tor all close on 22–23 Dec, so Munich on the 16th–18th is your best market window of the trip. See the last-call board on the Overview.']
+},
+d17:{
+  big:'17', mon:'–18 DEZ', dow:'Do–Fr · Thu–Fri', kicker:'Nights 2–3 · Altstadt',
+  route:['Arnulfstraße','Promenadeplatz'],
+  lede:'Two full days in the heart of Munich, staying at the Bayerischer Hof. Most of the city’s best Christmas markets are within a 10-minute walk, and the hotel has a rooftop winter bar. The skier can stay in town or take a weekday day trip to Garmisch.',
+  chips:['2 nights','walk / taxi transfer','prime market days'],
+  legs:[
+    {when:'after breakfast', line:'TAXI', kind:'bus', from:'NH Collection (Arnulfstraße)', to:'Hotel Bayerischer Hof', dur:'5–10 min', note:'Easiest with luggage. You can also ride the S-Bahn one stop to Karlsplatz (Stachus) and walk about 6 minutes via Pacellistraße.'},
+    {when:'no luggage?', line:'WALK', kind:'walk', from:'Hbf → Karlsplatz → Pacellistraße', to:'Promenadeplatz 2–6', dur:'~15 min', note:'About 1.2 km on flat pavements through Karlsplatz.'}
+  ],
+  foot:'<b>Check-in is usually mid-afternoon:</b> leave the bags with the concierge and go straight out to the markets.',
+  hotel:{n:'Hotel Bayerischer Hof', a:'Promenadeplatz 2–6, 80333 München', p:'Grand family-run hotel between Marienplatz and Karlsplatz. In-house: <b>Atelier</b> (2 Michelin stars), <b>Palais Keller</b> (Bavarian, vaulted cellar, own bakery), Trader Vic’s, and <b>Falk’s Bar</b> in the 1839 Hall of Mirrors (daily 16:00–01:00). In winter the Blue Spa terrace turns into the <b>Polar Bar</b>, with fire pits, Mon–Fri 16–22 and Sat/Sun 12–22.'},
+  sun:'München',
+  ski:[
+    {t:'Option: Friday day trip to Garmisch-Classic', w:'Fri 18 · RB6 ~1h20 each way', d:'The Bayern-Ticket (one ticket for up to 5 people) is valid from <b>09:00 on weekdays</b>, so the first legal train lands around 10:30. That leaves about 5 hours of skiing before the 16:30 lift close. Worth it only if the snow report is good: you’ll be in Garmisch on Saturday anyway.'},
+    {t:'Gear run: Sporthaus Schuster', w:'Rosenstraße, off Marienplatz', d:'Munich’s big mountain-sports store, the place for glove liners, a buff, ski socks or a goggle lens for flat light. Better to buy here than pay resort prices.'},
+    {t:'Then join the others', w:'afternoons', d:'Falk’s Bar and the Polar Bar are worth an evening even for someone who skis all week.'}
+  ],
+  mkt:[
+    {t:'Christkindlmarkt + Kripperlmarkt', w:'Marienplatz · Mon–Sat 10–21', d:'138 stalls around the Neues Rathaus, plus the nativity-figure market by Alter Peter. Go after dark on Thursday for the full lit-up effect.'},
+    {t:'Weihnachtsdorf in der Residenz', w:'Kaiserhof · 11–21 · ends 22 Dec', d:'A village of huts in a sheltered palace courtyard, with goldsmiths and glassblowers working on site. Calmer than Marienplatz.'},
+    {t:'Mittelalterlicher Weihnachtsmarkt', w:'Wittelsbacherplatz · 11–21 · ends 23 Dec', d:'Costumed traders, blacksmiths, flame-baked Flammbrot and fire-grilled sausages. The evening show starts at around 19:00.'},
+    {t:'Pink Christmas', w:'Stephansplatz · Thu/Fri 16–22 · ends 20 Dec', d:'Munich’s queer winter market in the Glockenbachviertel, with a DJ and a show stage. This is your last chance, as it closes Sunday.'},
+    {t:'Tollwood (again)', w:'Theresienwiese · until 23:30', d:'Friday night is the liveliest.'},
+    {t:'Polar Bar nightcap', w:'hotel roof · Mon–Fri 16–22', d:'Fire pits and a view over the Frauenkirche towers, without leaving the hotel.'}
+  ],
+  cam:[
+    {t:'St. Peter’s tower (Alter Peter)', w:'go mid-afternoon · check last entry', d:'The classic shot over Marienplatz, the Neues Rathaus and the twin domes of the Frauenkirche. It’s a narrow stair, so a small bag only. Go in daylight; winter last entry is early.'},
+    {t:'Blue hour on Marienplatz', w:'16:21 sunset → 16:57 end of blue hour', d:'The market lights and the Neo-Gothic Rathaus balance best in the 30 minutes after sunset. Use a wide lens and stand on the Rathaus steps side. Crowds make a tripod impractical, so brace on a pillar and shoot at 1/15 s.'},
+    {t:'Odeonsplatz · Theatinerkirche', w:'blue hour or early morning', d:'The yellow Baroque façade, the Feldherrnhalle loggia and the Residenz market lights are all within one block. Early morning gives empty squares.'},
+    {t:'Frauenkirche interior', w:'daytime', d:'Find the “Devil’s Footprint” in the entry hall. Tall Gothic columns call for a wide angle and a vertical frame.'},
+    {t:'Viktualienmarkt textures', w:'morning, Mon–Sat', d:'Produce stalls, the maypole and steam from the food stands. Use a short tele for candid details.'}
+  ],
+  eat:[
+    {n:'Palais Keller', a:'in your hotel', w:'Bavarian classics in a vaulted cellar: Schweinsbraten, Obatzda, pretzels from the hotel’s own bakery.', r:1, rn:'Book a day ahead'},
+    {n:'Atelier', a:'in your hotel', w:'Two-Michelin-star tasting menu. The splurge of the Munich stay.', r:3, rn:'Book now — weeks ahead'},
+    {n:'Nürnberger Bratwurst Glöckl am Dom', a:'Frauenplatz 9', w:'Thumb-sized Nuremberg sausages grilled over beechwood and served on pewter plates with sauerkraut. Wood-panelled rooms under the Frauenkirche.', r:2, rn:'Book for December evenings'},
+    {n:'Schneider Bräuhaus', a:'Tal 7', w:'Home of Schneider Weisse wheat beer. Weißwurst with sweet mustard and pretzel (traditionally before noon), then roast pork.', r:1, rn:'Walk-in lunch; book dinner'},
+    {n:'Dallmayr', a:'Dienerstraße, by Marienplatz', w:'Historic delicatessen: coffee counter, Christmas Lebkuchen and stollen to take away.', r:0, rn:'Walk in'},
+    {n:'Hofbräuhaus', a:'Platzl 9', w:'The famous loud beer hall with a brass band. Share a long table, order a Maß and a half chicken. Touristy, but go once.', r:0, rn:'Walk in, share tables'}
+  ],
+  alerts:['Pink Christmas closes 20 Dec and the Residenz market 22 Dec. You won’t be back in Munich before they close.','On weekdays the Bayern-Ticket isn’t valid before 09:00. Saturday’s trip to Garmisch has no such limit.']
+},
+d19:{
+  big:'19', mon:'DEZ', dow:'Sa · Saturday', kicker:'Night 4 · Werdenfels',
+  route:['München Hbf','Garmisch-Partenkirchen'],
+  lede:'An hourly regional train runs south past Starnberg and Murnau into the Wetterstein mountains. It’s Saturday, so the group ticket is valid from midnight and the skier can catch one of the first trains. Garmisch’s Christmas market is in the Kurpark near the hotel.',
+  chips:['1 night','Bayern-Ticket','~1h20 train'],
+  legs:[
+    {when:'morning', line:'S-BAHN', alt:'or taxi', from:'Karlsplatz (Stachus)', to:'München Hbf', dur:'~5 min', note:'One stop, or a taxi with luggage from the hotel door.'},
+    {when:'roughly hourly', line:'RB6', from:'München Hbf', to:'Garmisch-Partenkirchen', dur:'~1h21 (fastest ~1h11)', note:'The Werdenfelsbahn, via Pasing, Starnberg, Weilheim and Murnau. Sit on the left for glimpses of the Starnberger See. Ticket: <b>Bayern-Ticket</b>, €34 for the first person + €10 for each extra, so <b>€54 for three</b> (2nd class). It’s valid all day on a Saturday.'},
+    {when:'on arrival', line:'WALK', kind:'walk', from:'Garmisch-Partenkirchen Bf', to:'Hotel Zugspitze, Klammstraße 19', dur:'7–12 min', note:'There’s a taxi rank outside the station if the pavements are icy.'}
+  ],
+  foot:'<b>Split start:</b> the skier takes a first train (leaving around 07:00–07:30) and the other two follow at a civilised hour with the bags. The skier keeps the Bayern-Ticket for the day.',
+  hotel:{n:'Hotel Zugspitze', a:'Klammstraße 19, Garmisch-Partenkirchen · +49 8821 9010', p:'Alpine-style hotel a short walk from the station and the Kurpark (where the Christmas market is). The Partnachklamm gorge trailhead is about 25–30 minutes away on foot.'},
+  sun:'Garmisch',
+  ski:[
+    {t:'Zugspitze glacier', w:'open since 27 Nov · day pass €70.50 online', d:'Germany’s highest ski area. The cog railway from Garmisch climbs for about 75 minutes, via Grainau and Eibsee, to the Zugspitzplatt. It’s snow-sure in December when the valley isn’t. Go today while your legs are fresh.'},
+    {t:'Or: Garmisch-Classic', w:'Hausberg · €69 online', d:'Home of the World Cup Kandahar run. Today the Hausbergbahn, Kreuzwankl and Rimmlermoos lifts are open, plus Kochelberg. Kreuzeck and Alpspitze are due from 18 Dec if there’s snow. Keep this for tomorrow morning (see the 20th).'}
+  ],
+  mkt:[
+    {t:'“Winter im Park” Christkindlmarkt', w:'Michael-Ende-Kurpark · daily 12–21', d:'A small-town market beside the Kongresshaus, with an ice rink, light art in the trees and live bands in the evening. Close to the hotel, so stay until closing.'},
+    {t:'Ludwigstraße after dark', w:'Partenkirchen', d:'The old main street of Partenkirchen, lined with houses painted with Lüftlmalerei frescoes. Shops close early on Saturday, but the façades are lit and there are several taverns.'}
+  ],
+  cam:[
+    {t:'Partnachklamm gorge', w:'open 8–18 · €10 · ~2 h round trip', d:'A walkway cut into the rock above a torrent, with frozen waterfalls and icicle curtains in winter. Start past the Olympic ski-jump stadium. Shoot at ISO 1600–3200, because it’s dark inside. Wear traction (microspikes), and protect the lens from spray. It may close in bad weather.'},
+    {t:'Olympic ski jump', w:'on the way to the gorge', d:'The Große Olympiaschanze makes a strong graphic shape against the Wetterstein. Go long-lens from the stadium bowl.'},
+    {t:'Zugspitze summit (non-skiers too)', w:'cog railway or Eibsee cable car', d:'On a clear day you can see into four countries. Ride up with the skier, shoot the panorama terrace and the gold summit cross, then come down mid-afternoon.'},
+    {t:'Blue hour on Ludwigstraße', w:'16:26 sunset → 17:02', d:'Painted façades under warm streetlamps with the peaks fading behind them. A 24–35 mm lens works well.'}
+  ],
+  eat:[
+    {n:'Gasthof Fraundorfer', a:'Ludwigstraße, Partenkirchen', w:'Old family tavern: schnitzel, pork knuckle, Kaiserschmarrn. Bavarian music and Schuhplattler dancers on some evenings.', r:2, rn:'Reserve — Saturday'},
+    {n:'Restaurant Husar', a:'Fürstenstraße 25', w:'Upscale, refined Bavarian-European cooking in a frescoed house. The quiet “nice dinner” option.', r:2, rn:'Book ahead'},
+    {n:'Werdenfelser Hof', a:'Ludwigstraße', w:'Cosy Bavarian room popular with locals: Leberkäs, roast pork, apple strudel.', r:1, rn:'Book for Saturday'},
+    {n:'Kurpark market stalls', a:'by the Kongresshaus', w:'Bratwurst in a roll, Kartoffelpuffer (potato pancakes) with apple sauce, Glühwein.', r:0, rn:'Walk in'}
+  ],
+  alerts:['Partnachklamm and the Zugspitze both close in storms. Check the operators’ websites at breakfast and swap the plans if needed.']
+},
+d20:{
+  big:'20', mon:'–21 DEZ', dow:'So–Mo · Sun–Mon', kicker:'Nights 5–6 · Tirol',
+  route:['Garmisch','Innsbruck'],
+  lede:'Into Austria on the Mittenwald line, one of the prettiest rail lines in the Alps. It climbs over the Seefeld plateau and then drops steeply above the Inn valley into Innsbruck. The skier gets one more Garmisch morning first. In Innsbruck, the Nordkette cable cars start in the middle of town and there are six Christmas markets.',
+  chips:['2 nights','direct train every ~2 h','cross-border ticket'],
+  legs:[
+    {when:'morning', line:'WALK', kind:'walk', from:'Hotel Zugspitze', to:'Garmisch-Partenkirchen Bf', dur:'7–12 min', note:'The hotel can hold the skier’s bags until departure.'},
+    {when:'≈ every 2 h at :02', line:'S6 / RB', from:'Garmisch-Partenkirchen', to:'Innsbruck Hbf', dur:'1h21 direct', note:'Direct trains leave about every two hours, e.g. <b>12:02</b> or <b>14:02</b>, arriving at :23. At other times you change at Mittenwald, which takes about 2 h in total. The Bayern-Ticket stops at the border, so buy a <b>through ticket</b> in DB Navigator or the ÖBB app.'},
+    {when:'on arrival', line:'WALK', kind:'walk', from:'Innsbruck Hbf', to:'AC Hotel Innsbruck, Salurner Straße 15', dur:'~5 min', note:'A short walk toward the Triumphpforte (Triumphal Arch).'}
+  ],
+  foot:'<b>Suggested split:</b> the skier does Garmisch-Classic from 08:30 and catches the 14:02. The other two take the 12:02 and are at the Innsbruck markets by 14:00.',
+  hotel:{n:'AC Hotel Innsbruck', a:'Salurner Straße 15, 6020 Innsbruck · +43 512 59350', p:'Modern Marriott hotel between the station and Maria-Theresien-Straße. It’s about a 10-minute walk to the Golden Roof and the Altstadt, and a little further to the Hungerburgbahn funicular at Congress.'},
+  sun:'Innsbruck',
+  ski:[
+    {t:'Sun 20, a.m.: Garmisch-Classic', w:'Hausbergbahn · lifts from ~08:30', d:'A few fast laps on the Hausberg before the train. Ride the lift down rather than skiing a late, icy valley run.'},
+    {t:'Mon 21: pick one Innsbruck area', w:'SKI plus CITY Pass covers 12', d:'<b>Stubai Glacier</b> is the snow-sure choice, about an hour by ski bus. <b>Axamer Lizum</b>, the Olympic downhill venue, is open for the season. <b>Nordkette</b> starts right in town and is steep and freeride-heavy above the Seegrube. Which is best depends on conditions.'},
+    {t:'About the SKI plus CITY Pass', w:'consecutive days only', d:'It covers 12 areas, the ski buses and city sights, but your Innsbruck ski days aren’t consecutive (21st, maybe the 25th and 26th). A single-area day ticket is usually the better buy. Do the maths at the ticket office.'}
+  ],
+  mkt:[
+    {t:'Altstadt Christkindlmarkt', w:'Herzog-Friedrich-Straße · 11–21 · ends 23 Dec', d:'The famous one, under the Goldenes Dachl. Brass players (the <b>Turmbläser</b>) play from the Golden Roof balcony daily at <b>17:30</b>, with street theatre at 16:30 and 17:30. Be there for 17:30 on Sunday.'},
+    {t:'Marktplatz market', w:'by the Inn · 11–21 · ends 23 Dec', d:'Beside the river and the Markthalle, built around a giant Swarovski crystal Christmas tree.'},
+    {t:'Maria-Theresien-Straße', w:'Sun 12–19 · Mon 13–19', d:'Modern design-led huts on the main boulevard, with the floodlit Nordkette behind them.'},
+    {t:'Hungerburg market', w:'top of the funicular · same hours', d:'A small market 860 m up, with the whole city lit below. Combine it with the camera’s sunset trip.'},
+    {t:'St. Nikolaus & Wilten', w:'16–21 / 16–20 · end 23 Dec', d:'Neighbourhood markets where locals go after work. St. Nikolaus is across the river below the Hungerburg; Wilten is south of your hotel.'}
+  ],
+  cam:[
+    {t:'Seegrube at sunset', w:'Hungerburgbahn + Seegrubenbahn · last down 17:30', d:'This is the shot of the trip. Ride up around 15:00 (and the Hafelekar summit too if you’re there before its 16:45 close). Shoot golden hour at 1,905 m, stay through the 16:26 sunset as the city lights come on, then take the last cars down. Bring a mini tripod and a long lens to compress the valley.'},
+    {t:'Inn riverbank houses', w:'blue hour 16:26 → 17:02', d:'The colourful row of Mariahilf houses across the Inn, with the Nordkette behind and reflections in the water. Shoot from the Altstadt bank near the Innbrücke. Use a tripod or a parapet, at 2–4 s.'},
+    {t:'Annasäule & Maria-Theresien-Straße', w:'daylight', d:'The column frames the snowy Nordkette at the end of the boulevard. A medium tele stacks the mountains up behind the town.'},
+    {t:'Zaha Hadid’s funicular stations', w:'any time', d:'The flowing glass roofs of the Hungerburgbahn make good abstract architecture shots, especially in flat winter light.'}
+  ],
+  eat:[
+    {n:'Stiftskeller', a:'Stiftgasse 1–7 · Altstadt', w:'Big, lively Tyrolean beer hall and restaurant: Käsespätzle, goulash soup, Tiroler Gröstl (pan-fried potatoes, beef and egg).', r:2, rn:'Reserve — no same-day bookings'},
+    {n:'Ottoburg', a:'Herzog-Friedrich-Straße 1', w:'Traditional Tyrolean cooking in a medieval tower-house of small panelled rooms beside the Inn bridge.', r:2, rn:'Reserve — small rooms'},
+    {n:'Lichtblick', a:'Maria-Theresien-Straße 18, 7th floor', w:'Modern Austrian cooking with a glass-walled view of the city and the Nordkette. Ask for a window table.', r:2, rn:'Book; often closed Sun → Mon'},
+    {n:'Market stalls', a:'Altstadt', w:'Tyrolean <b>Kiachl</b>: fried dough with sauerkraut, or sweet with cranberry jam. Also Speckknödel (bacon dumplings) and hot cider punch.', r:0, rn:'Walk in'}
+  ],
+  alerts:['The Hafelekar section closes at 16:45 and the Seegrube at 17:30. Being up there at sunset is easy; staying for full darkness isn’t (except on the first Friday of the month, which you’ll miss).','Monday is the Altstadt market’s second-to-last evening. If the market fan wants a second visit, go tonight.']
+},
+d22:{
+  big:'22', mon:'–24 DEZ', dow:'Di–Do · Tue–Thu', kicker:'Nights 7–9 · Paznaun valley',
+  route:['Innsbruck','Ischgl'],
+  lede:'The skier’s main event: three days in the Silvretta Arena, with 239 km of runs reaching across the border to duty-free Samnaun in Switzerland. Ischgl is a ski-and-après town with no night market this week, so the market fan has a choice: an extra morning in Innsbruck before leaving, or a day trip back on the 23rd.',
+  chips:['3 nights','train + bus 260','~2 h 15'],
+  legs:[
+    {when:'morning', line:'WALK', kind:'walk', from:'AC Hotel', to:'Innsbruck Hbf', dur:'~5 min', note:''},
+    {when:'about hourly', line:'RJ / REX', from:'Innsbruck Hbf', to:'Landeck-Zams', dur:'~45 min', note:'Railjet, or the slightly slower regional REX, west up the Inn valley past Telfs and Imst.'},
+    {when:'≈ :10 & :40', line:'BUS 260', kind:'bus', from:'Landeck-Zams Bahnhof, <b>Steig C</b>', to:'Ischgl Silvrettabahn', dur:'~50 min', note:'The VVT line to Galtür, via See and Kappl, runs half-hourly. Buy one through ticket to “Ischgl” in the ÖBB app, then confirm on the bus that it covers the VVT leg.'},
+    {when:'on arrival', line:'WALK', kind:'walk', from:'Ischgl Silvrettabahn stop', to:'Hotel Garni Pazanella, Dorfstraße 86', dur:'1–2 min', note:'It’s about 2 minutes from the Silvrettabahn A1 gondola.'}
+  ],
+  foot:'<b>Split again:</b> the skier leaves early and can be on the snow by about noon with an afternoon pass. The market fan spends the morning at the Altstadt market (opens 11:00), has lunch at the stalls, and takes a train around 13:30 to reach Ischgl before dark. Last buses up the valley leave Landeck in the early evening.',
+  hotel:{n:'Hotel Garni Pazanella', a:'Dorfstraße 86, 6561 Ischgl · +43 5444 51130', p:'“Garni” means it serves breakfast only, with no dinner. Book every evening meal ahead, especially Christmas Eve. The location is ideal: you’re at the main gondola in two minutes.'},
+  sun:'Ischgl',
+  ski:[
+    {t:'Silvretta Arena: what you get', w:'open 26 Nov – 2 May', d:'239 km of runs, Idalp hub at 2,320 m, top station 2,872 m. Ski over to <b>Samnaun (CH)</b> for duty-free shopping and lunch, and carry your passport or ID. The main gondolas run 08:30–17:00, last ride up 16:00. <b>On the Ikon Pass from 2026/27</b>, so check your Ikon days if you have one.'},
+    {t:'Pass maths', w:'adult, 2026/27', d:'Day €83 · afternoon from 12:30 €72 · 2 days €164 · 3 days €244. If you arrive mid-day on the 22nd, <b>an afternoon pass + a 2-day pass = €236</b>, which beats the 3-day pass. Also look at the 25th (see next tab).'},
+    {t:'Christmas Eve on the hill', w:'Thu 24', d:'The lifts keep running, but the mountain empties fast after lunch as people go home to celebrate. Expect quiet pistes in the afternoon.'}
+  ],
+  mkt:[
+    {t:'Honest note: no market here this week', w:'Ischgl Advent market ended 20 Dec', d:'Ischgl’s small Advent market ran on Sundays only. Ischgl’s nightlife is ski après-bars rather than stalls.'},
+    {t:'Option: back to Innsbruck on Wed 23', w:'~2h15 each way · last Altstadt market night', d:'It’s the final evening of the Altstadt, Marktplatz, St. Nikolaus and Wilten markets. Leave Ischgl around 10:00, spend the day in Innsbruck, and take a train back mid-evening. Check the last bus 260 from Landeck before you go; it’s early evening, not midnight.'},
+    {t:'Night tobogganing', w:'Silvrettabahn · Mon & Thu 19:00–22:00, last up 20:30', d:'A floodlit sled run on the mountain, and the closest thing to a night out for a non-skier. Thursday 24 Dec is on the schedule but it’s Christmas Eve, so confirm at the valley station. It runs only if snow and weather allow.'},
+    {t:'Christmas Eve, Tyrolean style', w:'Thu 24 evening', d:'Shops close at midday and families celebrate in the evening. The village church holds Christmas Mass (Christmette), with the time posted on the parish noticeboard. It’s candlelit and full of local costume and music.'}
+  ],
+  cam:[
+    {t:'Pedestrian ride to Idalp', w:'Silvrettabahn · 08:30–17:00', d:'Non-skiers can ride up for the Silvretta panorama. The narrow Paznaun valley floor stays in shade most of a December day, and the light is up high, so go mid-morning.'},
+    {t:'The valley at blue hour', w:'sunset 16:32 (behind the ridges earlier)', d:'The church spire, lit chalets and snowbanks. Shoot from the slope above the village after the sun leaves the peaks, at 1–4 s from a tripod.'},
+    {t:'Light trails on the toboggan run', w:'Mon & Thu evenings', d:'Sledders with headlamps make streaks down the floodlit track. Try 10–20 s at f/8 and ISO 200.'},
+    {t:'Cold protocol', w:'at 2,000 m+', d:'Keep spare batteries in an inside pocket. Before going indoors, seal the camera in a zip bag so condensation forms on the bag, not the sensor. Expose snow at +1 to +1⅔ EV.'}
+  ],
+  eat:[
+    {n:'Stüva', a:'Hotel Yscla, Dorfstraße', w:'Benjamin Parth’s minimalist tasting menu, with two Michelin stars and five toques. Only 11 tables (about 30 guests), open Tue–Sun.', r:3, rn:'Very hard — book today'},
+    {n:'Paznaunerstube', a:'Trofana Royal, Dorfstraße 95', w:'Martin Sieberer has cooked here since 1996, now with his two sons. Contemporary cooking on classic Tyrolean foundations. One Michelin star, open Mon–Sat.', r:3, rn:'Hard — book now'},
+    {n:'Hotel half-board dining rooms', a:'around the village', w:'Many Ischgl hotels open their dining rooms to outside guests when there’s space. Ask the Pazanella front desk to book you in. It’s the easiest fix for three nights with no hotel dinner.', r:2, rn:'Ask the hotel'},
+    {n:'Mountain huts', a:'Idalp area & Samnaun', w:'Lunch: Kaiserschmarrn, Gröstl, Kaspressknödel soup (cheese-dumpling soup), and Swiss rösti over the border.', r:0, rn:'Walk in (eat early)'}
+  ],
+  alerts:['<b>24 Dec:</b> shops close at midday and many restaurants close or serve a fixed Christmas menu. Book Christmas Eve dinner <b>before you leave home</b>.','Bus 260 runs daily but the evening service is limited. Don’t plan a late arrival.']
+},
+d25:{
+  big:'25', mon:'DEZ', dow:'Fr · Christmas Day', kicker:'Night 10 · Back to Tirol',
+  route:['Ischgl','Innsbruck'],
+  lede:'Christmas Day is a public holiday, so there are holiday bus and train timetables and almost everything is closed. The skier can take a last Silvretta morning. In Innsbruck, two Christmas markets stay open: the Maria-Theresien-Straße huts and the Hungerburg, both until 18:00.',
+  chips:['1 night','holiday timetable','~2 h 15'],
+  legs:[
+    {when:'≈ :01 & :31', line:'BUS 260', kind:'bus', from:'Ischgl (Silvrettabahn / Florianparkplatz)', to:'Landeck-Zams Bahnhof', dur:'~50 min', note:'Normally half-hourly. <b>Holiday frequency may be lower</b>, so check the VVT timetable the night before.'},
+    {when:'about hourly', line:'RJ / REX', from:'Landeck-Zams', to:'Innsbruck Hbf', dur:'~45 min', note:''},
+    {when:'on arrival', line:'WALK', kind:'walk', from:'Innsbruck Hbf', to:'AC Hotel Innsbruck', dur:'~5 min', note:''}
+  ],
+  foot:'<b>Timing:</b> the skier skis 08:30–12:30, collects the bags and takes a bus around 13:00, arriving in Innsbruck around 15:30. That still allows the Hungerburg at dusk.',
+  hotel:{n:'AC Hotel Innsbruck', a:'Salurner Straße 15, 6020 Innsbruck', p:'Back to the same hotel. Ask on the 21st whether they can store anything you don’t need in Ischgl.'},
+  sun:'Innsbruck',
+  ski:[
+    {t:'Last Silvretta morning', w:'lifts 08:30 · Christmas Day', d:'Christmas morning is one of the quietest of the season. Go for first chair, then take the lift down for a lunchtime bus.'}
+  ],
+  mkt:[
+    {t:'Maria-Theresien-Straße market', w:'holiday hours 12–18', d:'One of only two Innsbruck markets open after the 23rd. Arrive by about 16:00 to get two hours there.'},
+    {t:'Hungerburg market', w:'12–18 · Hungerburgbahn runs 08:00–19:15 on holidays', d:'Christmas dusk above a quiet city. It’s the best small market of the trip for atmosphere.'}
+  ],
+  cam:[
+    {t:'Hungerburg at dusk', w:'sunset 16:28 → 17:04', d:'Stalls in the foreground and the Inn valley lights below. Shoot a long-exposure panorama from the terrace.'},
+    {t:'Empty Altstadt', w:'late afternoon', d:'With the Altstadt market gone and shops shut, the Golden Roof lane is nearly empty, a rare chance at clean architectural frames.'}
+  ],
+  eat:[
+    {n:'Book Christmas dinner ahead', a:'Altstadt / hotel restaurants', w:'Many family-run places close on 25 Dec. Big Altstadt restaurants (e.g. Stiftskeller, Ottoburg) and hotel dining rooms are the likeliest to be open. Ring before you leave Innsbruck on the 22nd.', r:3, rn:'Book days ahead'},
+    {n:'Market food', a:'Maria-Theresien-Straße', w:'Kiachl, Glühwein and roast chestnuts for an early supper.', r:0, rn:'Walk in until 18:00'}
+  ],
+  alerts:['25 Dec is a public holiday in Austria: shops are closed, transport runs a holiday service, and many restaurants are closed.']
+},
+d26:{
+  big:'26', mon:'DEZ', dow:'Sa · St. Stephen’s Day', kicker:'Night 11 · Airport',
+  route:['Innsbruck','Flughafen MUC'],
+  lede:'A second holiday (Stefanitag / 2. Weihnachtsfeiertag) in both countries, then the longest rail day: back over the border to Munich and out to the airport. The night-market traveller gets a bonus: the airport runs its own Christmas market, open on the 26th and a two-minute walk from the Hilton.',
+  chips:['1 night','direct Railjet + S-Bahn','~3 h'],
+  legs:[
+    {when:'≈ every 2 h', line:'RJ / EC', from:'Innsbruck Hbf', to:'München Hbf', dur:'~1h53 direct', note:'Direct Railjet/EuroCity via Kufstein and Rosenheim. At other times you change at <b>Kufstein</b> to a Bavarian regional train, about 2h25 in total. If your train calls at <b>München Ost</b>, change there for the S8 and skip the trip into Hbf.'},
+    {when:'every 10–20 min', line:'S8', alt:'or S1', from:'München Hbf / Ost', to:'Flughafen München', dur:'~40 min (Ost ~30)', note:'Get off at Flughafen München, the station under the MAC between Terminals 1 and 2.'},
+    {when:'on arrival', line:'WALK', kind:'walk', from:'S-Bahn Flughafen München', to:'Hilton Munich Airport', dur:'~3 min', note:'Up the escalators into the MAC-Forum; the Hilton is part of the same complex.'}
+  ],
+  foot:'<b>Holiday timetable</b> on both sides of the border. Book seats on the Railjet in the ÖBB app, because trains are busy on the 26th.',
+  hotel:{n:'Hilton Munich Airport', a:'Terminalstraße Mitte, Munich Airport Center (between T1 & T2)', p:'Inside the covered MAC complex. You can walk to either terminal in the morning without going outside.'},
+  sun:'Flughafen',
+  ski:[
+    {t:'Optional: Nordkette first lifts', w:'Hungerburgbahn from 08:00 (Sat/holiday), Seegrube from 08:30', d:'A last steep run straight from the city, back at the hotel by 11:30 and on a midday Railjet. Rent skis for the morning at the bottom station only if it’s really worth it.'}
+  ],
+  mkt:[
+    {t:'Munich Airport Christmas & Winter Market', w:'MAC-Forum · 11–21 · open 25 & 26 Dec · free', d:'Stalls under the glass-and-membrane roof between the terminals. A covered <b>ice rink</b> (about €5), curling lanes, live music, and Glühwein from €4.50. Right outside the Hilton.'},
+    {t:'Illuminated apron tours', w:'“Lichterfahrten” bus tours', d:'Evening bus tours around the floodlit apron and aircraft stands, run as part of the winter market. Buy at the market’s info point.'}
+  ],
+  cam:[
+    {t:'Apron by night', w:'Lichterfahrten tour', d:'Aircraft under sodium floodlights. Shoot through the bus window: lens hood pressed to the glass, fast prime, high ISO, black jacket over your head to cut reflections.'},
+    {t:'MAC-Forum roof', w:'after dark', d:'The translucent membrane roof over the ice rink, lit and full of skaters. Go wide from the upper walkway.'}
+  ],
+  eat:[
+    {n:'Airbräu', a:'MAC-Forum, Munich Airport', w:'The airport’s own brewery-restaurant: house beers, roast pork, pretzels. Easy last Bavarian dinner.', r:1, rn:'Book for the holiday evening'},
+    {n:'Winter market stalls', a:'MAC-Forum', w:'Raclette, bratwurst, Kaiserschmarrn and Glühwein.', r:0, rn:'Walk in'}
+  ],
+  alerts:['26 Dec is a public holiday in both Austria and Bavaria, with holiday timetables. Build in an hour of slack.']
+},
+d27:{
+  big:'27', mon:'DEZ', dow:'So · Sunday', kicker:'Departure · Home',
+  route:['Hilton MUC','USA'],
+  lede:'You walk to the terminal. Lufthansa, United and other Star Alliance flights mostly use Terminal 2; most other airlines use Terminal 1. Check yours on the boarding pass.',
+  chips:['walk to terminal','sunrise 08:03'],
+  legs:[
+    {when:'≥ 3 h before departure', line:'WALK', kind:'walk', from:'Hilton (MAC)', to:'Terminal 1 or Terminal 2', dur:'3–8 min', note:'All under cover. Long-haul flights to the US involve passport control, and the post-holiday Sunday is busy.'}
+  ],
+  foot:'',
+  hotel:{n:'Hilton Munich Airport', a:'Check-out', p:'If your flight is in the afternoon, the airport market reopens at 11:00 on its final day (27 Dec).'},
+  sun:'Flughafen',
+  ski:[{t:'Boot bag in the hold, not the cabin', w:'packing', d:'Ski boots are bulky but allowed as checked baggage. Leave rentals behind and bring home the photos.'}],
+  mkt:[{t:'Last Glühwein', w:'MAC market, final day, from 11:00', d:'Only if your flight is late. Mugs carry a deposit (Pfand): return them for cash, or keep one as a souvenir.'}],
+  cam:[{t:'Batteries in carry-on', w:'airline rule', d:'Spare lithium camera batteries must go in the cabin, not checked luggage. Back up the cards to your phone or laptop at breakfast before you fly.'}],
+  eat:[],
+  alerts:[]
+}
+};
+
+/* Map places */
+const TOWNS = [
+  {id:'muc', n:'München', lat:48.140, lng:11.558, k:'stay', days:'16–18 Dec', role:'3 nights · NH Collection (16), Bayerischer Hof (17–18)', items:['Christkindlmarkt Marienplatz (to 24 Dec)','Tollwood, Theresienwiese (to 23 Dec, late)','Residenz Weihnachtsdorf (to 22 Dec)','Mittelaltermarkt, Wittelsbacherplatz (to 23 Dec)','Alter Peter tower view','Polar Bar on the Bayerischer Hof roof'], go:'d17'},
+  {id:'apt', n:'Flughafen MUC', lat:48.354, lng:11.786, k:'stay', days:'16 & 26–27 Dec', role:'Arrive 16 Dec · Hilton 26 Dec · fly home 27 Dec', items:['S1 / S8 to the city, ~40 min','Christmas & Winter Market, MAC-Forum (to 27 Dec, open on holidays)','Lichterfahrten apron tours','Airbräu brewery'], go:'d26'},
+  {id:'gap', n:'Garmisch-Partenkirchen', lat:47.492, lng:11.095, k:'stay', days:'19 Dec', role:'1 night · Hotel Zugspitze', items:['RB6 from München Hbf, ~1h20','Winter im Park Christkindlmarkt (Kurpark)','Partnachklamm ice gorge','Garmisch-Classic ski area (Kandahar)'], go:'d19'},
+  {id:'zug', n:'Zugspitze', lat:47.421, lng:10.985, k:'ski', days:'19 Dec', role:'Glacier ski area · 2,962 m summit', items:['Cog railway from Garmisch, ~75 min','Day pass €70.50 online','Non-skiers: summit terrace panorama'], go:'d19'},
+  {id:'mit', n:'Mittenwald', lat:47.442, lng:11.262, k:'chg', days:'20 Dec', role:'Change point if you miss the direct train', items:['Direct Garmisch–Innsbruck trains about every 2 h; otherwise change here'], go:'d20'},
+  {id:'ibk', n:'Innsbruck', lat:47.263, lng:11.401, k:'stay', days:'20–21 & 25 Dec', role:'3 nights · AC Hotel, Salurner Straße', items:['Altstadt market + Turmbläser 17:30 (to 23 Dec)','Hungerburg & Maria-Theresien-Straße markets (open to 6 Jan, incl. 25 Dec)','Nordkette: Seegrube sunset','Inn riverbank houses'], go:'d20'},
+  {id:'stu', n:'Stubai Glacier', lat:46.99, lng:11.12, k:'ski', days:'21 Dec', role:'Snow-sure glacier · ski bus from Innsbruck', items:['Part of the SKI plus CITY Pass (12 areas)'], go:'d20'},
+  {id:'axl', n:'Axamer Lizum', lat:47.195, lng:11.30, k:'ski', days:'21 Dec', role:'Olympic ski area above Innsbruck', items:['Season 20 Nov – 11 Apr','Part of the SKI plus CITY Pass'], go:'d20'},
+  {id:'lan', n:'Landeck-Zams', lat:47.141, lng:10.566, k:'chg', days:'22 & 25 Dec', role:'Train ↔ bus 260 change', items:['Bus 260 from platform (Steig) C, ~:10 / :40','~50 min to Ischgl Silvrettabahn'], go:'d22'},
+  {id:'isc', n:'Ischgl', lat:47.012, lng:10.291, k:'stay', days:'22–24 Dec', role:'3 nights · Hotel Garni Pazanella', items:['Silvretta Arena, 239 km, to 2,872 m','Night tobogganing Mon & Thu','Stüva (2★) · Paznaunerstube (1★)'], go:'d22'},
+  {id:'sam', n:'Samnaun (CH)', lat:46.944, lng:10.361, k:'ski', days:'23–24 Dec', role:'Swiss duty-free village · reached on skis', items:['Part of the Ischgl/Samnaun lift system','Carry ID: you cross into Switzerland'], go:'d22'},
+  {id:'kuf', n:'Kufstein', lat:47.583, lng:12.166, k:'chg', days:'26 Dec', role:'Change point if no direct Railjet', items:['Innsbruck → München via Kufstein ~2h25'], go:'d26'}
+];
+const LINES = [
+  {k:'rail', name:'RB6 Werdenfelsbahn', pts:[[48.140,11.558],[48.150,11.461],[47.998,11.340],[47.909,11.280],[47.840,11.142],[47.680,11.200],[47.560,11.130],[47.492,11.095]]},
+  {k:'rail', name:'Mittenwald line', pts:[[47.492,11.095],[47.480,11.240],[47.442,11.262],[47.389,11.264],[47.330,11.188],[47.300,11.200],[47.290,11.240],[47.263,11.401]]},
+  {k:'rail', name:'Inn valley line', pts:[[47.263,11.401],[47.270,11.240],[47.300,11.070],[47.230,10.860],[47.235,10.740],[47.141,10.566]]},
+  {k:'bus', name:'Bus 260', pts:[[47.141,10.566],[47.130,10.510],[47.087,10.468],[47.060,10.380],[47.012,10.291]]},
+  {k:'rail', name:'Railjet via Kufstein', pts:[[47.263,11.401],[47.280,11.510],[47.350,11.710],[47.390,11.780],[47.490,12.060],[47.583,12.166],[47.856,12.128],[48.050,11.970],[48.127,11.605],[48.140,11.558]]},
+  {k:'rail', name:'S8 to airport', pts:[[48.140,11.558],[48.127,11.605],[48.230,11.680],[48.354,11.786]]},
+  {k:'rack', name:'Zugspitzbahn', pts:[[47.492,11.095],[47.470,11.040],[47.457,10.990],[47.421,10.985]]}
+];
+const BORDER_DE = [[47.42,10.15],[47.30,10.20],[47.40,10.40],[47.55,10.48],[47.57,10.70],[47.47,10.90],[47.42,10.98],[47.39,11.25],[47.48,11.45],[47.58,11.65],[47.60,11.85],[47.61,12.17],[47.70,12.35]];
+const BORDER_CH = [[46.88,10.15],[46.93,10.25],[46.98,10.38],[46.93,10.46],[46.86,10.48]];
+const INN = [[47.141,10.566],[47.235,10.740],[47.300,11.070],[47.272,11.240],[47.266,11.400],[47.280,11.510],[47.350,11.710],[47.490,12.060],[47.583,12.166],[47.860,12.120],[48.060,12.230]];
+const ISAR = [[47.390,11.270],[47.442,11.258],[47.520,11.280],[47.600,11.400],[47.760,11.560],[47.950,11.520],[48.100,11.570],[48.140,11.590],[48.250,11.680],[48.400,11.760]];
+
+/* ============================== RENDER ============================== */
+const $ = s => document.querySelector(s);
+const RES = ['Walk in','Book','Book early','Very hard'];
+const esc = s => s; // content is authored here; no user input
+
+function legsHTML(d){
+  const rows = d.legs.map(l=>{
+    const cls = l.kind==='walk'?'line walk':(l.kind==='bus'||/BUS/.test(l.line)?'line bus':'line');
+    return `<tr>
+      <td class="when">${l.when}</td>
+      <td><span class="${cls}">${l.line}</span>${l.alt?` <span class="dur">${l.alt}</span>`:''}</td>
+      <td><b>${l.from}</b> → <b>${l.to}</b>${l.note?`<div style="margin-top:3px">${l.note}</div>`:''}</td>
+      <td class="dur">${l.dur}</td></tr>`;
+  }).join('');
+  return `<div class="abfahrt">
+    <div class="hd"><h3>Abfahrt · Getting there</h3><span>typical pattern · verify in app</span></div>
+    <table>${rows}</table>
+    ${d.foot?`<div class="ft">${d.foot}</div>`:''}
+  </div>`;
+}
+function pickCol(key,label,sub,arr){
+  return `<div class="pcol ${key}"><h4><i class="mk big ${key}"></i>${label}<small>${sub}</small></h4>
+    ${arr.map(p=>`<div class="pick"><div class="pt">${p.t}</div><div class="pw">${p.w}</div><p>${p.d}</p></div>`).join('')}</div>`;
+}
+function eatHTML(arr){
+  if(!arr.length) return '';
+  return `<div class="sechead"><h3>Eat &amp; drink</h3><span class="sub">reservation difficulty →</span></div>
+  <table class="eat"><thead><tr><th>Where</th><th class="what-h">What to order</th><th>Booking</th></tr></thead><tbody>
+  ${arr.map(e=>`<tr><td class="n">${e.n}<span>${e.a}</span></td><td class="what">${e.w}</td><td><span class="res r${e.r}">${RES[e.r]}</span><div style="font-size:13px;color:var(--muted);margin-top:4px">${e.rn}</div></td></tr>`).join('')}
+  </tbody></table>`;
+}
+function dayCard(id){
+  const d = DAYS[id], s = SUN[d.sun];
+  const idx = CARDS.findIndex(c=>c.id===id);
+  return `<section class="card" data-card="${id}" hidden>
+  <div class="ticket">
+    <div class="stub"><div class="big">${d.big}</div><div class="mon">${d.mon}</div><div class="dow">${d.dow}</div></div>
+    <div class="tmain"><div class="kicker">${d.kicker}</div>
+      <h2 class="route">${d.route[0]}<span class="arr">→</span>${d.route[1]}</h2>
+      <p class="lede">${d.lede}</p>
+      <div class="chips">${d.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div>
+    </div>
+  </div>
+  <div class="inner">
+    <div class="grid2">
+      ${legsHTML(d)}
+      <div>
+        <div class="hotel"><div class="kicker">Tonight</div><h4>${d.hotel.n}</h4><div class="addr">${d.hotel.a}</div><p>${d.hotel.p}</p></div>
+        <div class="light"><div class="lh">Light · ${d.sun}</div>
+          <table><tr><td>Sunrise</td><td>${s[0]}</td></tr><tr><td>Sunset</td><td>${s[1]}</td></tr><tr><td>Blue hour ends</td><td>${s[2]}</td></tr></table>
+        </div>
+      </div>
+    </div>
+    <div class="sechead"><h3>Three ways to spend it</h3><span class="sub">use “Highlight” above to focus one traveller</span></div>
+    <div class="grid3">
+      ${pickCol('ski','Skier','◆ black diamond',d.ski)}
+      ${pickCol('mkt','Night markets','● the non-skier',d.mkt)}
+      ${pickCol('cam','Camera','■ the DSLR',d.cam)}
+    </div>
+    ${eatHTML(d.eat)}
+    ${d.alerts.length?`<div class="alerts"><h4>Heads-up</h4><ul>${d.alerts.map(a=>`<li>${a}</li>`).join('')}</ul></div>`:''}
+    ${pager(idx)}
+  </div></section>`;
+}
+function pager(idx){
+  const p = CARDS[idx-1], n = CARDS[idx+1];
+  return `<div class="pager"><button type="button" ${p?`data-go="${p.id}"`:'disabled'}>← ${p?p.d:''}</button><button type="button" ${n?`data-go="${n.id}"`:'disabled'}>${n?n.d:''} →</button></div>`;
+}
+
+function overviewCard(){
+  const rows = [
+    ['Wed 16','Land MUC · S-Bahn to Hbf','NH Collection München Bavaria','d16'],
+    ['Thu 17','Short taxi into the Altstadt','Hotel Bayerischer Hof','d17'],
+    ['Fri 18','Munich day 2 (optional ski day trip)','Hotel Bayerischer Hof','d17'],
+    ['Sat 19','RB6 to Garmisch · 1h20','Hotel Zugspitze','d19'],
+    ['Sun 20','Mittenwald line to Innsbruck · 1h21','AC Hotel Innsbruck','d20'],
+    ['Mon 21','Innsbruck day','AC Hotel Innsbruck','d20'],
+    ['Tue 22','Railjet + bus 260 to Ischgl · ~2h15','Hotel Garni Pazanella','d22'],
+    ['Wed 23','Ischgl day','Hotel Garni Pazanella','d22'],
+    ['Thu 24','Ischgl · Christmas Eve','Hotel Garni Pazanella','d22'],
+    ['Fri 25','Bus 260 + train to Innsbruck · holiday','AC Hotel Innsbruck','d25'],
+    ['Sat 26','Railjet + S8 to the airport · holiday','Hilton Munich Airport','d26'],
+    ['Sun 27','Walk to terminal · fly home','—','d27']
+  ];
+  const last = [
+    ['20 Dec','Pink Christmas, München'],
+    ['22 Dec','Residenz Weihnachtsdorf & Sendlinger Tor, München'],
+    ['23 Dec','Tollwood, Mittelaltermarkt (München) · Altstadt, Marktplatz, St. Nikolaus, Wilten (Innsbruck)'],
+    ['24 Dec','Marienplatz Christkindlmarkt (closes 14:00) · Garmisch Kurpark (closes 16:00)'],
+    ['6 Jan','Innsbruck Maria-Theresien-Straße & Hungerburg (open 25 Dec, 12–18)'],
+    ['27 Dec','Munich Airport winter market (open 25 & 26 Dec)']
+  ];
+  return `<section class="card" data-card="overview" hidden>
+  <div class="hero">
+    <div><div class="kicker">Germany &amp; Austria by rail and bus · 11 nights</div>
+      <h1>Alpine<br><em>Advent</em> ’26</h1>
+      <div class="meta">MUC → GARMISCH → INNSBRUCK → ISCHGL → INNSBRUCK → MUC · 16–27 DEZ</div></div>
+    <div><p>A date-by-date guide for three travellers with different plans: <b>one skis hard</b>, <b>one hunts night markets</b> and <b>one is breaking in a new DSLR</b>. Each date tab gives that day’s rail and bus legs on a yellow departure board, tonight’s hotel, a column for each traveller, where to eat (and how hard it is to book), and sunrise, sunset and blue-hour times.</p></div>
+  </div>
+  <div class="inner">
+    <div class="grid3">
+      <div class="ov-who ski"><h4><i class="mk big ski"></i>The skier</h4><p>Six or seven ski days in four areas: <b>Zugspitze glacier</b> and <b>Garmisch-Classic</b> (19–20), an Innsbruck area such as <b>Stubai Glacier</b> or <b>Axamer Lizum</b> (21), and three days in the <b>Silvretta Arena, Ischgl</b> (22–24). Optional extras: a Munich day trip on the 18th, a Christmas-morning session on the 25th, and the Nordkette on the 26th. Rent skis locally and carry only boots.</p></div>
+      <div class="ov-who mkt"><h4><i class="mk big mkt"></i>Night markets</h4><p>Munich on 16–18 Dec is the jackpot: six markets plus late-night <b>Tollwood</b>. Then Garmisch’s Kurpark market, and Innsbruck’s Altstadt with the 17:30 brass players. Ischgl has no market that week, so plan a day trip or an extra morning. Two Innsbruck markets stay open on Christmas Day, and the <b>airport market</b> is open on the 26th.</p></div>
+      <div class="ov-who cam"><h4><i class="mk big cam"></i>The camera</h4><p>Big shots: Marienplatz at blue hour from St. Peter’s tower, the <b>icicle gorge of Partnachklamm</b>, the Zugspitze summit, the <b>Seegrube at sunset</b> over Innsbruck, the Inn riverbank houses and Silvretta panoramas. Sunset is around 16:20–16:30 every day, so blue hour lands before dinner.</p></div>
+    </div>
+
+    <div class="sechead"><h3>The route · night by night</h3><span class="sub">tap a row to open that date</span></div>
+    <table class="kurs"><thead><tr><th>Date</th><th>Move</th><th>Sleep</th></tr></thead><tbody>
+      ${rows.map(r=>`<tr class="go" data-go="${r[3]}" tabindex="0"><td class="dt">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}
+    </tbody></table>
+
+    <div class="grid2" style="margin-top:6px">
+      <div>
+        <div class="sechead"><h3>Market last-call board</h3><span class="sub">final open day</span></div>
+        <table class="kurs lastcall"><tbody>${last.map(r=>`<tr><td class="dt">${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>
+      </div>
+      <div>
+        <div class="sechead"><h3>Three things that will bite</h3></div>
+        <div class="alerts" style="margin-top:0"><ul>
+          <li><b>24 Dec</b>: shops shut at midday and markets close early, so book Christmas Eve dinner in Ischgl now.</li>
+          <li><b>25 &amp; 26 Dec</b> are public holidays in both countries: holiday timetables, closed shops, and you travel on both days.</li>
+          <li>New rail timetable from <b>13 Dec</b>. The times here are patterns, so confirm each leg in <b>DB Navigator</b> / <b>ÖBB</b> the night before.</li>
+        </ul></div>
+      </div>
+    </div>
+    ${pager(0)}
+  </div></section>`;
+}
+
+function mapCard(){
+  const idx = CARDS.findIndex(c=>c.id==='map');
+  return `<section class="card" data-card="map" hidden>
+  <div class="ticket"><div class="stub"><div class="big" style="font-size:42px">MAP</div><div class="mon">NETZPLAN</div><div class="dow">rail · bus · ski</div></div>
+  <div class="tmain"><div class="kicker">The whole loop</div><h2 class="route">München<span class="arr">↻</span>Tirol</h2><p class="lede">Click a town for what happens there and which date tab covers it. Solid lines are trains, dashed lines are bus 260, and the dotted line is the Zugspitze cog railway. Squares are overnight stops, diamonds are ski areas, and open circles are places you change trains.</p></div></div>
+  <div class="inner">
+    <div class="lg" id="lg">
+      <button type="button" data-k="stay" aria-pressed="true"><i class="mk" style="background:var(--ink)"></i>Overnights</button>
+      <button type="button" data-k="ski" aria-pressed="true"><i class="mk ski"></i>Ski areas</button>
+      <button type="button" data-k="chg" aria-pressed="true"><i class="mk" style="border:2px solid var(--ink);border-radius:50%"></i>Changes</button>
+      <button type="button" data-k="routes" aria-pressed="true"><span class="sw" style="background:var(--red)"></span>Routes</button>
+    </div>
+    <div class="mapwrap">
+      <svg id="svgmap" role="img" aria-label="Map of the route between Munich, Garmisch, Innsbruck and Ischgl"></svg>
+      <div class="panel" id="panel"><div class="kicker">Select a place</div><h4>Tap a marker</h4><p style="font-size:14.5px">Every stop links back to its date tab.</p></div>
+    </div>
+    ${pager(idx)}
+  </div></section>`;
+}
+
+function practicalCard(){
+  const idx = CARDS.findIndex(c=>c.id==='practical');
+  const sunRows = [['16–18','München'],['19','Garmisch'],['20–21','Innsbruck'],['22–24','Ischgl'],['25','Innsbruck'],['26–27','Flughafen']];
+  return `<section class="card prac" data-card="practical" hidden>
+  <div class="ticket"><div class="stub"><div class="big" style="font-size:42px">INFO</div><div class="mon">PRAKTISCH</div><div class="dow">tickets · kit</div></div>
+  <div class="tmain"><div class="kicker">Before you go &amp; on the road</div><h2 class="route">Tickets, holidays, cold-weather kit</h2></div></div>
+  <div class="inner">
+  <div class="grid3">
+    <div class="box"><h4>Apps to install</h4><ul>
+      <li><b>DB Navigator</b>: German trains, Bayern-Ticket, live platforms.</li>
+      <li><b>ÖBB</b> (Scotty timetable built in): Austrian trains and through tickets including bus 260.</li>
+      <li><b>MVV</b>: Munich S-Bahn and U-Bahn, including the Airport-City-Day-Ticket.</li>
+      <li><b>VVT</b>: Tyrol buses (line 260 to Ischgl).</li>
+    </ul></div>
+    <div class="box"><h4>Which ticket, which day</h4><ul>
+      <li><b>16 Dec</b>: MVV Airport-City-Day-Ticket (group).</li>
+      <li><b>19 Dec</b>: Bayern-Ticket, €34 + €10 per extra person = €54 for three. Valid from 00:00 at weekends, holidays and 24 Dec; from 09:00 on weekdays.</li>
+      <li><b>20 Dec</b>: through ticket Garmisch → Innsbruck (DB or ÖBB).</li>
+      <li><b>22 &amp; 25 Dec</b>: ÖBB/VVT ticket Innsbruck ⇄ Ischgl.</li>
+      <li><b>26 Dec</b>: ÖBB Railjet Innsbruck → München (book seats), then MVV to the airport.</li>
+    </ul></div>
+    <div class="box"><h4>Holidays &amp; customs</h4><ul>
+      <li><b>24 Dec</b>: half day. Shops close around noon, markets close early, families celebrate in the evening.</li>
+      <li><b>25 &amp; 26 Dec</b>: public holidays in Germany and Austria. Sunday-style transport, shops closed.</li>
+      <li>Glühwein comes in a mug with a <b>Pfand</b> (deposit). Return it for cash or keep it.</li>
+      <li>Small market stalls often prefer cash. Carry €50–100 in coins and small notes.</li>
+      <li>Tipping: round up, or add about 5–10% at table service.</li>
+      <li>Emergency <b>112</b> everywhere · Austrian mountain rescue <b>140</b>.</li>
+    </ul></div>
+  </div>
+  <div class="grid3" style="margin-top:18px">
+    <div class="box"><h4><i class="mk ski"></i> Skier notes</h4><ul>
+      <li>Rent skis at each resort and carry boots, helmet and goggles in a boot bag. The trains take them; four transfers with skis are no fun.</li>
+      <li>Buy German lift passes online (Zugspitze €70.50, Garmisch-Classic €69).</li>
+      <li>Ischgl: day €83, afternoon from 12:30 €72, 2 days €164, 3 days €244. Ischgl is on the <b>Ikon Pass</b> from 2026/27.</li>
+      <li>Samnaun is in Switzerland: carry ID on the slopes.</li>
+    </ul></div>
+    <div class="box"><h4><i class="mk mkt"></i> Market notes</h4><ul>
+      <li>Go at <b>dusk (16:15–17:30)</b>, when the lights come on but before the after-work crowd.</li>
+      <li>Try at least once each: Glühwein, Feuerzangenbowle (rum-flamed punch), Kiachl in Tirol, roast chestnuts, Lebkuchen.</li>
+      <li>Munich 16–18 Dec is the peak, with half the city’s markets ending on 22–23 Dec.</li>
+    </ul></div>
+    <div class="box"><h4><i class="mk cam"></i> Camera notes</h4><ul>
+      <li><b>Cold drains batteries.</b> Carry 3+ spares in an inside pocket and swap often.</li>
+      <li><b>Condensation:</b> seal the camera in a zip bag before going indoors and let it warm up for an hour before opening.</li>
+      <li><b>Snow:</b> expose at +1 to +1⅔ EV or the meter turns it grey. Use the histogram, not the screen.</li>
+      <li><b>Markets:</b> a fast prime (35 or 50 mm f/1.8) beats a tripod in the crowds. Shoot RAW for the mixed light.</li>
+      <li>Use a polarizer at altitude for skies, but watch for uneven sky with wide lenses.</li>
+      <li>Spare lithium batteries fly in the cabin only.</li>
+    </ul></div>
+  </div>
+  <div class="sechead"><h3>Light table</h3><span class="sub">computed for each stop · valley sun sets earlier behind ridges</span></div>
+  <table class="kurs"><thead><tr><th>Dates</th><th>Where</th><th>Sunrise</th><th>Sunset</th><th>Blue hour ends</th></tr></thead><tbody>
+  ${sunRows.map(r=>`<tr><td class="dt">${r[0]} Dec</td><td>${r[1]}</td><td class="mono">${SUN[r[1]][0]}</td><td class="mono">${SUN[r[1]][1]}</td><td class="mono">${SUN[r[1]][2]}</td></tr>`).join('')}
+  </tbody></table>
+  ${pager(idx)}
+  </div></section>`;
+}
+
+/* ============================== BUILD ============================== */
+const main = $('#main');
+main.innerHTML = overviewCard() + ['d16','d17','d19','d20','d22','d25','d26','d27'].map(dayCard).join('') + mapCard() + practicalCard();
+
+const tabrow = $('#tabrow');
+tabrow.innerHTML = CARDS.map(c=>`<button type="button" role="tab" data-go="${c.id}" class="${c.util?'util':''}" aria-selected="false"><span class="d">${c.d}</span><span class="t">${c.t}</span></button>`).join('');
+
+function go(id, scroll){
+  if(!CARDS.some(c=>c.id===id)) id='overview';
+  document.querySelectorAll('section.card').forEach(s=>{ s.hidden = s.dataset.card!==id; });
+  tabrow.querySelectorAll('button').forEach(b=>{
+    const on = b.dataset.go===id; b.setAttribute('aria-selected',on);
+    if(on) b.scrollIntoView({block:'nearest',inline:'nearest'});
+  });
+  try{ history.replaceState(null,'','#'+id); }catch(e){}
+  if(scroll) window.scrollTo({top:0,behavior:'instant'in window?'instant':'auto'});
+  if(id==='map') drawMap();
+}
+document.addEventListener('click',e=>{
+  const g = e.target.closest('[data-go]');
+  if(g && !g.disabled){ go(g.dataset.go,true); }
+});
+document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ') && e.target.matches('tr[data-go]')){ e.preventDefault(); go(e.target.dataset.go,true); }
+});
+
+/* who filter */
+document.querySelectorAll('.who button').forEach(b=>b.addEventListener('click',()=>{
+  document.body.dataset.who = b.dataset.who;
+  document.querySelectorAll('.who button').forEach(x=>x.setAttribute('aria-pressed', x===b));
+}));
+
+/* theme */
+$('#themebtn').addEventListener('click',()=>{
+  const r = document.documentElement;
+  const cur = r.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  r.setAttribute('data-theme', cur==='dark'?'light':'dark');
+  if(!$('section[data-card="map"]').hidden) drawMap();
+});
+
+/* ============================== MAP ============================== */
+const B = {n:48.45, s:46.85, w:10.15, e:12.35};
+const K = Math.cos(47.65*Math.PI/180);
+const MW = 900, MH = Math.round(MW*(B.n-B.s)/((B.e-B.w)*K));
+const X = lng => (lng-B.w)/(B.e-B.w)*MW;
+const Y = lat => (B.n-lat)/(B.n-B.s)*MH;
+const show = {stay:true, ski:true, chg:true, routes:true};
+let mapDrawn=false;
+
+function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function poly(pts){ return pts.map(p=>`${X(p[1]).toFixed(1)},${Y(p[0]).toFixed(1)}`).join(' '); }
+
+function drawMap(){
+  const svg = $('#svgmap');
+  svg.setAttribute('viewBox',`0 0 ${MW} ${MH}`);
+  const ink=css('--ink'), muted=css('--muted'), rule=css('--rule'), red=css('--red'), blue=css('--blue'), soft=css('--soft'), card=css('--card'), dia=css('--diamond');
+  let h='';
+  // lakes
+  h+=`<ellipse cx="${X(11.32)}" cy="${Y(47.91)}" rx="9" ry="${(Y(47.82)-Y(47.99))/2}" fill="${blue}" opacity=".22"/>`;
+  h+=`<ellipse cx="${X(11.14)}" cy="${Y(47.98)}" rx="10" ry="${(Y(47.90)-Y(48.05))/2}" fill="${blue}" opacity=".22"/>`;
+  // rivers
+  h+=`<polyline points="${poly(INN)}" fill="none" stroke="${blue}" stroke-width="3" opacity=".45"/>`;
+  h+=`<polyline points="${poly(ISAR)}" fill="none" stroke="${blue}" stroke-width="2" opacity=".35"/>`;
+  h+=`<text x="${X(11.62)}" y="${Y(47.36)}" font-family="Barlow, sans-serif" font-style="italic" font-size="15" fill="${blue}" opacity=".8">Inn</text>`;
+  h+=`<text x="${X(11.50)}" y="${Y(47.73)}" font-family="Barlow, sans-serif" font-style="italic" font-size="15" fill="${blue}" opacity=".8">Isar</text>`;
+  // borders
+  h+=`<polyline points="${poly(BORDER_DE)}" fill="none" stroke="${muted}" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round"/>`;
+  h+=`<polyline points="${poly(BORDER_CH)}" fill="none" stroke="${muted}" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round"/>`;
+  const lab=(t,lat,lng)=>`<text x="${X(lng)}" y="${Y(lat)}" font-family="Barlow Condensed, Arial Narrow, sans-serif","Arial Narrow",sans-serif font-weight="700" font-size="22" letter-spacing="6" fill="${muted}" opacity=".55" text-anchor="middle">${t}</text>`;
+  h+=lab('DEUTSCHLAND',48.33,10.75)+lab('ÖSTERREICH',46.98,11.75);
+  // routes
+  if(show.routes){
+    LINES.forEach(l=>{
+      const dash = l.k==='bus'?'10 6':(l.k==='rack'?'2 5':'');
+      h+=`<polyline points="${poly(l.pts)}" fill="none" stroke="${card}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>`;
+      h+=`<polyline points="${poly(l.pts)}" fill="none" stroke="${red}" stroke-width="${l.k==='rack'?3:4}" stroke-linejoin="round" stroke-linecap="round" ${dash?`stroke-dasharray="${dash}"`:''}><title>${l.name}</title></polyline>`;
+    });
+  }
+  // towns
+  const order = {chg:0, ski:1, stay:2};
+  TOWNS.slice().sort((a,b)=>order[a.k]-order[b.k]).forEach(t=>{
+    if(!show[t.k]) return;
+    const x=X(t.lng), y=Y(t.lat);
+    let m='';
+    if(t.k==='stay') m=`<rect x="${x-9}" y="${y-9}" width="18" height="18" fill="${ink}" stroke="${card}" stroke-width="3"/>`;
+    else if(t.k==='ski') m=`<rect x="${x-7}" y="${y-7}" width="14" height="14" fill="${dia}" stroke="${card}" stroke-width="2.5" transform="rotate(45 ${x} ${y})"/>`;
+    else m=`<circle cx="${x}" cy="${y}" r="7" fill="${card}" stroke="${ink}" stroke-width="3"/>`;
+    // label placement
+    const L = {muc:[14,-12,'start'], apt:[14,5,'start'], gap:[-14,-10,'end'], zug:[-12,22,'end'], mit:[13,-6,'start'], ibk:[14,-12,'start'], stu:[12,18,'start'], axl:[12,-8,'start'], lan:[-12,-10,'end'], isc:[14,-10,'start'], sam:[12,22,'start'], kuf:[-12,-10,'end']}[t.id];
+    const fs = t.k==='stay'?20:16, fw = t.k==='stay'?700:600;
+    const label = `<text x="${x+L[0]}" y="${y+L[1]}" text-anchor="${L[2]}" font-family="Barlow Condensed, Arial Narrow, sans-serif","Arial Narrow",sans-serif font-weight="${fw}" font-size="${fs}" fill="${ink}" stroke="${soft}" stroke-width="5" paint-order="stroke" letter-spacing=".5">${t.n.toUpperCase()}</text>`;
+    h+=`<g class="pin" tabindex="0" role="button" aria-label="${t.n}" data-pin="${t.id}">${m}${label}<circle cx="${x}" cy="${y}" r="20" fill="transparent"/></g>`;
+  });
+  // scale bar 20 km
+  const kmPerDegLng = 111.32*K; const px20 = 20/kmPerDegLng/(B.e-B.w)*MW;
+  h+=`<g transform="translate(${MW-40-px20},${MH-30})"><rect width="${px20}" height="5" fill="${ink}"/><text x="${px20/2}" y="-6" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="${muted}">20 km</text></g>`;
+  svg.innerHTML = h;
+  svg.querySelectorAll('.pin').forEach(g=>{
+    const f=()=>showPin(g.dataset.pin);
+    g.addEventListener('click',f);
+    g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();f();} });
+  });
+  if(!mapDrawn){ mapDrawn=true; showPin('ibk'); }
+}
+function showPin(id){
+  const t = TOWNS.find(x=>x.id===id); if(!t) return;
+  const kind = {stay:'Overnight stop', ski:'Ski area', chg:'Change point'}[t.k];
+  const tab = CARDS.find(c=>c.id===t.go);
+  $('#panel').innerHTML = `<div class="kicker">${kind} · ${t.days}</div><h4>${t.n}</h4><div class="pw">${t.role}</div>
+    <ul>${t.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+    <div class="pager" style="margin-top:14px;padding-top:10px"><span></span><button type="button" data-go="${t.go}">Open ${tab.d} →</button></div>`;
+}
+document.getElementById('lg').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-k]'); if(!b) return;
+  show[b.dataset.k]=!show[b.dataset.k]; b.setAttribute('aria-pressed',show[b.dataset.k]); drawMap();
+});
+
+/* init */
+go((location.hash||'#overview').slice(1), false);
+window.addEventListener('hashchange',()=>go(location.hash.slice(1),true));
+</script>
+</body>
+</html>
